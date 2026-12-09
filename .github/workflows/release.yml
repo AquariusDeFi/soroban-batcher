@@ -1,18 +1,24 @@
 name: Stellar Expert WASM Release
 
-permissions:
-  id-token: write
-  contents: write
-  attestations: write
-
 on:
   push:
     tags:
-      - 'v*'
+      # Plain version tags only (v1.2.3): the tag name is passed on as the
+      # release name and used in the called workflow's shell steps.
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
 
 jobs:
   release-contract-batcher:
-    uses: stellar-expert/soroban-build-workflow/.github/workflows/release.yml@main
+    # The called workflow publishes the GitHub release (contents: write) and
+    # the build provenance attestation (id-token: write, attestations: write).
+    permissions:
+      id-token: write
+      contents: write
+      attestations: write
+    uses: stellar-expert/soroban-build-workflow/.github/workflows/release.yml@6b16426dd3a61715ddddf83a2df322a6371fe071 # v28.1.0, main on 2026-12-09
     with:
       release_name: ${{ github.ref_name }}
       release_description: 'Batcher Release'
