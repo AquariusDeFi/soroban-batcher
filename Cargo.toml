@@ -7,7 +7,7 @@ members = [
 
 [workspace.package]
 version = "2.2.0"
-rust-version = "1.92"
+rust-version = "1.96"
 
 [workspace.dependencies]
 soroban-sdk = { version = "=29.0.1" }
