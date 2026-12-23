@@ -3,9 +3,10 @@ name: Stellar Expert WASM Release
 on:
   push:
     tags:
-      # Plain version tags only (v1.2.3): the tag name is passed on as the
-      # release name and used in the called workflow's shell steps.
+      # Match release inputs only. The generated asset tag must not start a second build.
       - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+'
 
 permissions:
   contents: read
